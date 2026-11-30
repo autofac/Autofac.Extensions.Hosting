@@ -4,7 +4,7 @@
 using Autofac.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-namespace Autofac.Extensions.Hosting.Test;
+namespace Autofac.Extensions.Hosting.Specification.Test;
 
 public sealed class HostBuilderExtensionsTests
 {
