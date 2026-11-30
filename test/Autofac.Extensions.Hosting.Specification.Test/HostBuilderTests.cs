@@ -9,16 +9,6 @@ namespace Autofac.Extensions.Hosting.Specification.Test;
 public sealed class HostBuilderTests
 {
     [Fact]
-    public void UseAutofacProvidesAutofacServiceProvider()
-    {
-        var host = Host.CreateDefaultBuilder(null)
-            .UseAutofac()
-            .Build();
-
-        Assert.IsAssignableFrom<AutofacServiceProvider>(host.Services);
-    }
-
-    [Fact]
     public void UseAutofacChildLifetimeScopeFactoryWithDelegateProvidesAutofacServiceProvider()
     {
         var host = Host.CreateDefaultBuilder(null)
@@ -35,6 +25,16 @@ public sealed class HostBuilderTests
 
         var host = Host.CreateDefaultBuilder(null)
             .UseAutofacChildLifetimeScopeFactory(container)
+            .Build();
+
+        Assert.IsAssignableFrom<AutofacServiceProvider>(host.Services);
+    }
+
+    [Fact]
+    public void UseAutofacProvidesAutofacServiceProvider()
+    {
+        var host = Host.CreateDefaultBuilder(null)
+            .UseAutofac()
             .Build();
 
         Assert.IsAssignableFrom<AutofacServiceProvider>(host.Services);
