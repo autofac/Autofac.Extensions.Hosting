@@ -6,10 +6,10 @@ using Microsoft.Extensions.Hosting;
 
 namespace Autofac.Extensions.Hosting.Specification.Test;
 
-public sealed class HostBuilderExtensionsTests
+public sealed class HostBuilderTests
 {
     [Fact]
-    public void UseAutofacAutofacServiceProviderResolvable()
+    public void UseAutofacProvidesAutofacServiceProvider()
     {
         var host = Host.CreateDefaultBuilder(null)
             .UseAutofac()
@@ -19,7 +19,7 @@ public sealed class HostBuilderExtensionsTests
     }
 
     [Fact]
-    public void UseAutofacChildScopeFactoryWithDelegateAutofacServiceProviderResolvable()
+    public void UseAutofacChildLifetimeScopeFactoryWithDelegateProvidesAutofacServiceProvider()
     {
         var host = Host.CreateDefaultBuilder(null)
             .UseAutofacChildLifetimeScopeFactory(GetRootLifetimeScope)
@@ -29,7 +29,7 @@ public sealed class HostBuilderExtensionsTests
     }
 
     [Fact]
-    public void UseAutofacChildScopeFactoryWithInstanceAutofacServiceProviderResolvable()
+    public void UseAutofacChildLifetimeScopeFactoryWithInstanceProvidesAutofacServiceProvider()
     {
         var container = GetRootLifetimeScope();
 
